@@ -1,0 +1,14 @@
+# ── MEMORIAL SCHEMA (Rites-canonical) ────────────────────────
+---
+type: [memorial | edict | impeachment | task | result | briefing]
+id: MEM-YYYYMMDD-NNN       # sequential daily ID
+from: [ministry_name]          # originating agent
+to: [ministry_name | emperor]  # destination
+date: YYYY-MM-DD
+priority: [routine | urgent | imperial]
+status: [draft | submitted | acknowledged | resolved]
+mandate_required: false          # true = needs Emperor sign-off
+tags: []
+summary: >-
+  One-sentence description of this file's purpose.
+---

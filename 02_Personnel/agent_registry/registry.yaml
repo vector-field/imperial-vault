@@ -1,0 +1,56 @@
+---
+agents:
+  - id: SECRETARIAT
+    model: claude-sonnet-4-5        # primary orchestrator
+    claude_md: 01_Grand_Secretariat/CLAUDE.md
+    read_access: [ALL]
+    write_access: [01_Grand_Secretariat, "*/Task_Queue"]
+
+  - id: PERSONNEL
+    model: claude-haiku-4-5
+    claude_md: 02_Personnel/CLAUDE.md
+    read_access: [02_Personnel, _shared]
+    write_access: [02_Personnel]
+
+  - id: REVENUE
+    model: claude-haiku-4-5
+    claude_md: 02_Revenue/CLAUDE.md
+    read_access: [02_Revenue, _shared]
+    write_access: [02_Revenue]
+
+  - id: RITES
+    model: claude-haiku-4-5
+    claude_md: 02_Rites/CLAUDE.md
+    read_access: [ALL]               # reads any file to validate
+    write_access: [02_Rites]
+
+  - id: WAR
+    model: claude-haiku-4-5
+    claude_md: 02_War/CLAUDE.md
+    read_access: [02_War, 02_Justice/error_logs, _shared]
+    write_access: [02_War, 06_Army]
+
+  - id: JUSTICE
+    model: claude-haiku-4-5
+    claude_md: 02_Justice/CLAUDE.md
+    read_access: [02_Justice, 06_Model_Censorate/results, _shared]
+    write_access: [02_Justice]
+
+  - id: WORKS
+    model: claude-sonnet-4-5          # infra needs stronger model
+    claude_md: 02_Works/CLAUDE.md
+    read_access: [02_Works, _shared, 02_Rites/schemas]
+    write_access: [02_Works]
+
+  - id: CENSORATE
+    model: git-hook + claude-haiku-4-5  # hook triggers agent
+    claude_md: 03_Censorate/CLAUDE.md
+    read_access: [ALL]
+    write_access: [03_Censorate/impeachments]
+
+  - id: DISPATCHER
+    model: ollama:llama3.2              # free model router
+    claude_md: 06_Model_Censorate/CLAUDE.md
+    read_access: [06_Model_Censorate/Pi_Queue, 06_Model_Censorate/Ollama_Queue]
+    write_access: [06_Model_Censorate/results]
+---
