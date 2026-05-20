@@ -13,7 +13,7 @@ summary: >-
 
 ## Storage
 - **Thumb drive**: /mnt/ai-drive (SanDisk 3.2 512GB)
-- **OLLAMA_MODELS**: /mnt/ai-drive/ollama-models
+- **OLLAMA_MODELS**: /mnt/ai-drive/ollama/models
 - **Total roster size**: ~34.8 GB
 - **RAM available**: 16 GB
 
@@ -88,7 +88,7 @@ description: >
 ## Commands
 
 # Set environment (add to ~/.zshrc):
-export OLLAMA_MODELS=/mnt/ai-drive/ollama-models
+export OLLAMA_MODELS=/mnt/ai-drive/ollama/models
 
 # Restart Ollama with thumb drive:
 pkill ollama

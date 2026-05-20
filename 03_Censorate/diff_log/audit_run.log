@@ -1,0 +1,44 @@
+I need write permissions to record these findings. Please approve the write operations — I need to write to `03_Censorate/diff_log/` and `03_Censorate/impeachments/` only (per my mandate). Once you grant permission, I'll write all four files immediately.
+
+While you decide, here is the complete audit in full — every finding, on record:
+
+---
+
+## AUDIT-20260520 — Summary of Findings
+
+**Commit**: `2d568462` | **Author**: `emperor@imperial-vault.local`
+**Files changed**: 6 | **Violations**: 3 | **Impeachments to file**: 3
+
+---
+
+### File-by-File Verdict
+
+| File | `from:` | Agent write_access covers path? | Verdict |
+|---|---|---|---|
+| `.gitignore` | — | No agent covers vault root | ⚠ Anomaly (Emperor direct) |
+| `02_Personnel/agent_registry/registry.yaml` | — | PERSONNEL → `[02_Personnel]` ✓ | ✅ Clear |
+| `06_Model_Censorate/CLAUDE.md` | **ABSENT** | DISPATCHER covers `results/` only ✗ | ❌ Unsigned + scope gap |
+| `06_Model_Censorate/dispatcher/ollama_dispatch.py` | — (.py) | No agent covers `dispatcher/` | ⚠ Anomaly |
+| `_shared/reference/cheatsheet.md` | `WORKS` | WORKS → `[02_Works]` — `_shared/` not covered ✗ | ❌ Scope violation |
+| `_shared/reference/model_roster.yaml` | `WORKS` | WORKS → `[02_Works]` — `_shared/` not covered ✗ | ❌ Scope violation |
+
+---
+
+### IMP-20260520-001 — WORKS out-of-scope write
+> WORKS (`write_access: [02_Works]`) authored `_shared/reference/cheatsheet.md`. Path `_shared/reference/` is not within `02_Works`. **Remedy**: revert, expand WORKS scope, or reassign `_shared/reference/` ownership.
+
+### IMP-20260520-002 — WORKS out-of-scope write
+> WORKS authored `_shared/reference/model_roster.yaml`. Same scope breach as above. **Remedy**: same three options as IMP-001.
+
+### IMP-20260520-003 — Unsigned write + frontmatter failure
+> `06_Model_Censorate/CLAUDE.md` has **no YAML frontmatter at all** — no `from:`, no `type:`, no `date:`. Authorship is unverifiable. Additionally, no agent in the registry holds write_access to this path (DISPATCHER's scope is `results/` only). **Remedy**: add frontmatter, expand DISPATCHER scope to cover `06_Model_Censorate/CLAUDE.md`, and recommit signed.
+
+---
+
+### Additional Observations (no impeachment)
+1. **EMPEROR unregistered** — `emperor@imperial-vault.local` is not in `registry.yaml`. Formal scope clearance of Imperial commits is impossible. Recommend adding `EMPEROR` to registry with `read_access: [ALL]`, `write_access: [ALL]`.
+2. **`dispatcher/` scope gap** — No agent is declared as the owner of `06_Model_Censorate/dispatcher/`. Recommend extending DISPATCHER's `write_access` to include that path.
+
+---
+
+Please grant write permission to `03_Censorate/` so I can persist these findings to `diff_log/AUDIT-20260520.md` and the three impeachment files.
