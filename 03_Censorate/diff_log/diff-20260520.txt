@@ -1,6 +1,1 @@
 M	.gitignore
-M	02_Personnel/agent_registry/registry.yaml
-M	06_Model_Censorate/CLAUDE.md
-M	06_Model_Censorate/dispatcher/ollama_dispatch.py
-M	_shared/reference/cheatsheet.md
-A	_shared/reference/model_roster.yaml
