@@ -1,4 +1,6 @@
 .DS_Store
 05_Eunuch_Directorate/secret_channels/
 06_Model_Censorate/Pi_Queue/*.pending
+06_Model_Censorate/Ollama_Queue/**/*.done
+06_Model_Censorate/Ollama_Queue/**/*.task
 **/.obsidian/workspace.json

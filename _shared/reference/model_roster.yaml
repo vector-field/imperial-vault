@@ -1,0 +1,113 @@
+---
+type: reference
+id: ROSTER-2026
+from: WORKS
+to: ALL
+date: 2026-05-20
+status: draft
+summary: >-
+  Full Servant Legion roster — caste-to-model assignments with disk sizes and pull commands.
+---
+
+# Servant Legion Codex
+
+## Storage
+- **Thumb drive**: /mnt/ai-drive (SanDisk 3.2 512GB)
+- **OLLAMA_MODELS**: /mnt/ai-drive/ollama-models
+- **Total roster size**: ~34.8 GB
+- **RAM available**: 16 GB
+
+## Caste Assignments
+
+### GRAND SECRETARIAT — Orchestration & Reasoning
+primary: llama4:scout
+backup: deepseek-r1:8b
+disk_total: 13.2 GB
+description: >
+  Complex multi-step thinking, policy decomposition,
+  conflict resolution, edict decomposition.
+
+### MINISTRY OF JUSTICE — Error Classification & Log Tribunal
+primary: phi4-mini
+backup: llama3.2
+fallback: gemma2:2b
+disk_total: 8.6 GB
+description: >
+  Bulk log parsing, error classification, structured JSON verdicts.
+  llama3.2 (8B) added as stronger fallback for complex classification.
+
+### MINISTRY OF WAR — Security, Backup & Log Analysis
+primary: mistral
+backup: qwen3:7b
+disk_total: 8.8 GB
+description: >
+  Security advisory drafting, log parsing, structured incident reports.
+  Mistral for speed, Qwen 3 for multilingual + thinking mode.
+
+### MINISTRY OF RITES — Schema Validation & Template Enforcement
+primary: phi4-mini
+backup: gemma4:e2b
+disk_total: 4.2 GB
+description: >
+  YAML validation, frontmatter checks, structured output generation.
+  Shares phi4-mini with Justice (different queue contexts).
+
+### MINISTRY OF WORKS — Infrastructure & CI/CD Code
+primary: qwen2.5-coder:7b
+backup: deepseek-coder:1.3b
+disk_total: 6.0 GB
+description: >
+  Code generation, refactoring, script writing, architecture review.
+  Coder models for maximum code quality.
+
+### MINISTRY OF REVENUE — Token Census & Storage Reporting
+primary: mistral-small3.1
+embedding: nomic-embed-text
+disk_total: 5.0 GB
+description: >
+  Summarization, usage reports, document analysis, long-context reading.
+  nomic-embed-text for Obsidian semantic search / RAG.
+
+### PROVINCIAL GOVERNORS — Local Project Execution
+primary: gemma4:9b
+vision: llama3.2-vision:11b
+light: qwen3:4b
+disk_total: 16.1 GB
+description: >
+  General task execution, vision, document generation within
+  bounded project scopes. Gemma 4 for tool calling + vision.
+
+### EUNUCH DIRECTORATE — Background Daemons & Housekeeping
+primary: deepseek-coder:1.3b
+backup: gemma2:2b
+disk_total: 3.0 GB
+description: >
+  Always-on log rotation, scheduled summaries, silent background
+  inference. Lightest models for permanent residency.
+
+## Commands
+
+# Set environment (add to ~/.zshrc):
+export OLLAMA_MODELS=/mnt/ai-drive/ollama-models
+
+# Restart Ollama with thumb drive:
+pkill ollama
+OLLAMA_MODELS=/mnt/ai-drive/ollama-models ollama serve &
+
+# Pull full roster:
+ollama pull llama4:scout
+ollama pull deepseek-r1:8b
+ollama pull phi4-mini
+ollama pull llama3.2
+ollama pull qwen2.5-coder:7b
+ollama pull gemma4:9b
+ollama pull mistral
+ollama pull qwen3:7b
+ollama pull mistral-small3.1
+ollama pull deepseek-coder:1.3b
+ollama pull gemma2:2b
+ollama pull gemma4:e2b
+ollama pull nomic-embed-text
+ollama pull llama3.2-vision:11b
+ollama pull qwen3:4b
+---

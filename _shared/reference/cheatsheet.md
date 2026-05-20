@@ -46,9 +46,23 @@ ls -la 03_Censorate/impeachments/
 tar -czf 06_Army/snapshots/manual-$(date +%Y%m%d%H%M).tar.gz --exclude=06_Army --exclude=.git .
 ```
 
-## Queue an Ollama Task
+## Queue an Ollama Task by Caste
 ```bash
-echo "Classify: [your text]" > 06_Model_Censorate/Ollama_Queue/task-$(date +%Y%m%d%H%M).task
+# Justice — log classification
+echo "Classify: NullPointerException at line 42" \
+  > 06_Model_Censorate/Ollama_Queue/justice/classify-001.task
+
+# War — security analysis
+echo "Analyze: Suspicious login attempt from 10.0.0.1" \
+  > 06_Model_Censorate/Ollama_Queue/war/analyze-001.task
+
+# Works — code generation
+echo "Write a bash script to rotate logs older than 30 days." \
+  > 06_Model_Censorate/Ollama_Queue/works/script-001.task
+
+# Rites — validation
+echo "Validate: YAML frontmatter in file X against schema Y" \
+  > 06_Model_Censorate/Ollama_Queue/rites/validate-001.task
 ```
 
 ## Run Dispatcher Manually
@@ -59,4 +73,16 @@ python3 06_Model_Censorate/dispatcher/ollama_dispatch.py
 ## View Audit Log
 ```bash
 cat 03_Censorate/diff_log/audit_run.log
+```
+
+## Ollama Model Management
+```bash
+# List models on thumb drive
+OLLAMA_MODELS=/mnt/ai-drive/ollama-models ollama list
+
+# Check model path
+echo $OLLAMA_MODELS
+
+# Pull a model to thumb drive
+ollama pull phi4-mini
 ```
