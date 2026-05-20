@@ -3,4 +3,6 @@
 06_Model_Censorate/Pi_Queue/*.pending
 06_Model_Censorate/Ollama_Queue/**/*.done
 06_Model_Censorate/Ollama_Queue/**/*.task
+06_Model_Censorate/dispatcher/pull_log.txt
+06_Model_Censorate/dispatcher/pull_output.log
 **/.obsidian/workspace.json
